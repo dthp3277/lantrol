@@ -1,0 +1,28 @@
+import type { AndroidKey } from "../adb/adb-types.js";
+
+export const KEYCODES: Record<AndroidKey, string> = {
+  DPAD_UP: "KEYCODE_DPAD_UP",
+  DPAD_DOWN: "KEYCODE_DPAD_DOWN",
+  DPAD_LEFT: "KEYCODE_DPAD_LEFT",
+  DPAD_RIGHT: "KEYCODE_DPAD_RIGHT",
+  DPAD_CENTER: "KEYCODE_DPAD_CENTER",
+  HOME: "KEYCODE_HOME",
+  BACK: "KEYCODE_BACK",
+  MENU: "KEYCODE_MENU",
+  RECENTS: "KEYCODE_APP_SWITCH",
+  VOLUME_UP: "KEYCODE_VOLUME_UP",
+  VOLUME_DOWN: "KEYCODE_VOLUME_DOWN",
+  VOLUME_MUTE: "KEYCODE_VOLUME_MUTE",
+  MEDIA_PLAY_PAUSE: "KEYCODE_MEDIA_PLAY_PAUSE",
+  MEDIA_NEXT: "KEYCODE_MEDIA_NEXT",
+  MEDIA_PREVIOUS: "KEYCODE_MEDIA_PREVIOUS",
+  MEDIA_STOP: "KEYCODE_MEDIA_STOP",
+  ENTER: "KEYCODE_ENTER",
+  BACKSPACE: "KEYCODE_DEL",
+  ESCAPE: "KEYCODE_ESCAPE",
+  TAB: "KEYCODE_TAB",
+};
+
+export function isAndroidKey(value: unknown): value is AndroidKey {
+  return typeof value === "string" && Object.prototype.hasOwnProperty.call(KEYCODES, value);
+}
