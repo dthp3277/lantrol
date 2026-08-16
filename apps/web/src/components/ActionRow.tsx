@@ -55,6 +55,11 @@ export function ActionRow({ send }: Props) {
           { key: "MEDIA_NEXT", text: "NEXT", hint: "Next" },
         ]}
       />
+      <Row
+        send={send}
+        label="Pointer"
+        keys={[{ key: "SWITCH_POINTER", text: "switch pointer", hint: "Switch pointer mode" }]}
+      />
     </div>
   );
 }

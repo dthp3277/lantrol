@@ -18,7 +18,8 @@ export type AndroidKey =
   | "ENTER"
   | "BACKSPACE"
   | "ESCAPE"
-  | "TAB";
+  | "TAB"
+  | "SWITCH_POINTER";
 
 export type ConnectionState =
   | "DISCONNECTED"

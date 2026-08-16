@@ -38,7 +38,6 @@ function dotFor(status: ConnectionStatus): string {
 
 export function ConnectionBadge({ status, wsConnected }: Props) {
   const cls = `badge badge-${status.status.toLowerCase()}`;
-  const info = status.deviceInfo;
   return (
     <div className="conn">
       <div className={cls}>
@@ -49,16 +48,6 @@ export function ConnectionBadge({ status, wsConnected }: Props) {
         <div className="conn-sub">Retrying automatically...</div>
       )}
       {status.message && <div className="conn-sub conn-msg">{status.message}</div>}
-      {info && (
-        <div className="conn-detail">
-          <span>{info.model}</span>
-          <span>
-            Android {info.androidVersion}
-            {info.resolution ? ` · ${info.resolution.width}×${info.resolution.height}` : ""}
-          </span>
-          {status.device && <span>ADB: {status.device}</span>}
-        </div>
-      )}
       {!wsConnected && status.status !== "ADB_UNAVAILABLE" && (
         <div className="conn-sub">WebSocket offline — reconnecting...</div>
       )}

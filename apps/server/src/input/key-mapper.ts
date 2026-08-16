@@ -21,6 +21,7 @@ export const KEYCODES: Record<AndroidKey, string> = {
   BACKSPACE: "KEYCODE_DEL",
   ESCAPE: "KEYCODE_ESCAPE",
   TAB: "KEYCODE_TAB",
+  SWITCH_POINTER: "198",
 };
 
 export function isAndroidKey(value: unknown): value is AndroidKey {
